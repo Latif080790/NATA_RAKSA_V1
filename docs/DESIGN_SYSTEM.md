@@ -6,7 +6,8 @@ Sumber kebenaran mesin: [tokens.json](./tokens.json) & aturan Guardian: [nr-uiux
 1. **Flat, Tajam & Anti-AI-Slop:** Tidak ada `linear-gradient`, `radial-gradient`, `backdrop-filter: blur`, bayangan tebal, *nested cards*, atau emoji di elemen UI. Pemisahan area memakai kontras permukaan `#F5F6F4` vs `#FFFFFF` dan garis `1px solid #E5E7E5`.
 2. **Kontras WCAG 2.1 AA Terverifikasi:**
    - Primary CTA (`brand.terracottaCta` `#B8571C` + teks `#FFFFFF`) = ~4.75:1 (PASS AA).
-   - Teks muted (`text.muted` `#5C6B66` pada `#F5F6F4`) = ~5.1:1 (PASS AA).
+   - Teks muted (`text.muted` `#5C6B66` pada `#F5F6F4`) = ~5.17:1 (PASS AA).
+   - Status Critical (`status.criticalText` `#B91C1C` pada `#FEE2E2`) = ~5.27:1 (PASS AA; dikalibrasi dari `#DC2626` yang hanya 3.95:1 pada latar tint merah muda).
    - `brand.terracottaAccent` (`#D96B27`) hanya untuk aksen non-teks kecil atau judul besar `>= 18pt`.
 3. **Presisi Angka:** Semua nilai Rupiah, countdown SLA WITA, KPI, dan ID tiket wajib memakai `JetBrains Mono` dengan `tabular-nums`.
 4. **Satu Sumber Keputusan:** Maksimal 1 tombol primer `#B8571C` per layar/modal. Tabel antrean dilarang memuat tombol approval langsung; cukup 1 tombol netral **"Tinjau"** untuk membuka `Drawer` detail.

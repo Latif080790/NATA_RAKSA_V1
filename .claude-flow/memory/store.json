@@ -278,6 +278,42 @@
       "lastAccessed": "2026-12-29T15:15:35.026Z",
       "accessCount": 0,
       "expiresAt": "2027-01-28T15:15:35.026Z"
+    },
+    "cmd-1798557441630": {
+      "key": "cmd-1798557441630",
+      "value": "{\"command\":\"git add -A && git commit -m \\\"feat(phase-7): implement Outbox Worker with WA->Email->Portal fallback, DLQ replay, executive dashboard, and PDF report\\\" && git push origin main 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:17:21.630Z",
+      "lastAccessed": "2026-12-29T15:17:21.630Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:17:21.630Z"
+    },
+    "cmd-1798557525826": {
+      "key": "cmd-1798557525826",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":1,\"success\":false}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:18:45.826Z",
+      "lastAccessed": "2026-12-29T15:18:45.826Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:18:45.826Z"
+    },
+    "cmd-1798557569760": {
+      "key": "cmd-1798557569760",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":1,\"success\":false}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:19:29.760Z",
+      "lastAccessed": "2026-12-29T15:19:29.760Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:19:29.760Z"
+    },
+    "cmd-1798557599607": {
+      "key": "cmd-1798557599607",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:19:59.607Z",
+      "lastAccessed": "2026-12-29T15:19:59.607Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:19:59.607Z"
     }
   },
   "version": "3.0.0"

@@ -1,0 +1,72 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nata Raksa v2.1 — Technical Partner Platform API",
+    "version": "2.1.0",
+    "description": "Audit-Hardened Multi-Tenant Facility Management API (WITA Asia/Makassar, PostgreSQL RLS, Prepaid Wallet Holds & Append-Only Ledger)."
+  },
+  "servers": [
+    { "url": "/api", "description": "Modular Monolith API Base" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Service health check", "responses": { "200": { "description": "OK" } } } },
+    "/auth/login": { "post": { "summary": "Authenticate user (Argon2id + JWT 15m + HttpOnly refresh cookie)", "responses": { "200": { "description": "Authenticated" } } } },
+    "/auth/refresh": { "post": { "summary": "Rotate JWT access token via HttpOnly cookie", "responses": { "200": { "description": "Refreshed" } } } },
+    "/auth/logout": { "post": { "summary": "Clear refresh cookie", "responses": { "204": { "description": "Logged out" } } } },
+    "/tenants": {
+      "get": { "summary": "List tenants (OWNER_ADMIN, TECHNICAL_PIC)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Tenant list" } } },
+      "post": { "summary": "Create tenant with baseline contract (OWNER_ADMIN)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/tenants/{tenantId}/contract": {
+      "patch": { "summary": "Update versioned contract config with audit log", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } }
+    },
+    "/tenants/{tenantId}/outlets": {
+      "get": { "summary": "List outlets with Bali zone filter", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Outlet list" } } },
+      "post": { "summary": "Register outlet in Bali zone", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/tenants/{tenantId}/onboarding/assets": {
+      "post": { "summary": "Register asset with >=128-bit opaque QR token", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Asset created" } } }
+    },
+    "/tenants/{tenantId}/onboarding/findings": {
+      "post": { "summary": "Record Stage 1 audit finding (RED/YELLOW/GREEN)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Finding created" } } }
+    },
+    "/tenants/{tenantId}/onboarding/outlets/{outletId}/activate": {
+      "post": { "summary": "Activation Gate: requires 0 RED open & signed BAST (422 if blocked)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "ACTIVE_RETAINER" }, "422": { "description": "Activation Gate blocked" } } }
+    },
+    "/tenants/{tenantId}/preventive/generate": {
+      "post": { "summary": "Idempotent monthly zone PM schedule generator (Weeks 1-4)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Generated" } } }
+    },
+    "/tenants/{tenantId}/preventive/work-orders/{pmId}/checklist": {
+      "post": { "summary": "Submit PM checklist (Retainer <3h no part vs Corrective split)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Submitted" } } }
+    },
+    "/tenants/{tenantId}/helpdesk/tickets": {
+      "post": { "summary": "Create idempotent helpdesk ticket (QR or manual + 30/90d warranty detection)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Ticket created" } } }
+    },
+    "/tenants/{tenantId}/helpdesk/tickets/{ticketId}/clock-stops": {
+      "post": { "summary": "Request Clock Stop (PENDING_APPROVAL, anti-backdate/overlap)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Requested" } } }
+    },
+    "/finance/tenants/{tenantId}/rab": {
+      "post": { "summary": "Create RAB (Cost+20%, <=1.5M vs >1.5M hold + 6h Magic Link + Anti Split-Ticket)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "RAB created" } } }
+    },
+    "/finance/magic-link/{token}": {
+      "get": { "summary": "Read-only Magic Link preview (never mutates state)", "responses": { "200": { "description": "Preview" } } }
+    },
+    "/finance/magic-link/{token}/confirm": {
+      "post": { "summary": "Atomic single-use Magic Link approval confirmation", "responses": { "200": { "description": "Approved" }, "409": { "description": "Already consumed" }, "422": { "description": "Expired" } } }
+    },
+    "/finance/tenants/{tenantId}/ledger/debit": {
+      "post": { "summary": "Verify receipt & append-only debit (Separation of Duties + idempotencyKey)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Debited" } } }
+    },
+    "/tenants/{tenantId}/field/submissions": {
+      "post": { "summary": "Submit field BEFORE/AFTER proof & checklist (Split Completion -> PENDING_QC)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Submitted" } } }
+    },
+    "/tenants/{tenantId}/reporting/executive-pdf": {
+      "get": { "summary": "Generate Monthly Executive PDF report (p95 <= 3s)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "PDF payload" } } }
+    }
+  }
+}

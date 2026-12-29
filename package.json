@@ -11,8 +11,9 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "lint": "pnpm run lint:uiux && turbo run lint",
+    "lint": "pnpm run lint:uiux && pnpm run verify:wcag && turbo run lint",
     "lint:uiux": "node scripts/lint-uiux-guardian.mjs",
+    "verify:wcag": "node scripts/verify-wcag-contrast.mjs",
     "test": "turbo run test",
     "test:rls": "pnpm --filter @nata-raksa/api test:rls",
     "clean": "turbo run clean"

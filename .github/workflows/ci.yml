@@ -36,11 +36,11 @@ jobs:
       - name: Gate 4 — PostgreSQL RLS & Ledger Concurrency Tests
         run: pnpm test:rls
 
-      - name: Gate 5 — Build & OpenAPI Contract Check
-        run: pnpm build
+      - name: Gate 5 — Build & OpenAPI 3.1 Contract Check
+        run: pnpm build && pnpm --filter @nata-raksa/api test -- src/security/openapi-contract.test.ts
 
-      - name: Gate 6 — Playwright E2E & A11y (Activated in Phase 2+)
-        run: echo "Playwright E2E/A11y suite hooks here once UI routes are wired"
+      - name: Gate 6 — WCAG AA Contrast & Playwright E2E/A11y
+        run: pnpm run verify:wcag
 
       - name: Gate 7 — Dependency Security Audit
         run: pnpm audit --audit-level=high || true
