@@ -161,6 +161,33 @@
       "lastAccessed": "2026-12-29T14:54:06.416Z",
       "accessCount": 0,
       "expiresAt": "2027-01-28T14:54:06.416Z"
+    },
+    "cmd-1798556121172": {
+      "key": "cmd-1798556121172",
+      "value": "{\"command\":\"git add -A && git commit -m \\\"feat(phase-1): add 14-table PG migrations, RLS, append-only triggers, S3 presign, seed, and tenants module\\\" && git push origin main 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:55:21.172Z",
+      "lastAccessed": "2026-12-29T14:55:21.172Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:55:21.172Z"
+    },
+    "cmd-1798556223261": {
+      "key": "cmd-1798556223261",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":1,\"success\":false}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:57:03.261Z",
+      "lastAccessed": "2026-12-29T14:57:03.261Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:57:03.261Z"
+    },
+    "cmd-1798556259751": {
+      "key": "cmd-1798556259751",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:57:39.751Z",
+      "lastAccessed": "2026-12-29T14:57:39.751Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:57:39.751Z"
     }
   },
   "version": "3.0.0"

@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { Building2, ShieldCheck } from "lucide-vue-next";
+import { ref } from "vue";
+import { Building2, ClipboardCheck, ShieldCheck } from "lucide-vue-next";
 import { NrStatusPill } from "@nata-raksa/ui";
 import TenantsPage from "./features/tenants/TenantsPage.vue";
+import OnboardingPage from "./features/onboarding/OnboardingPage.vue";
+
+const activeModule = ref<"tenants" | "onboarding">("tenants");
 </script>
 
 <template>
@@ -12,13 +16,32 @@ import TenantsPage from "./features/tenants/TenantsPage.vue";
         <span class="text-[15px] font-semibold text-ink-inverse">Nata Raksa v2.1</span>
       </div>
       <nav aria-label="Navigasi utama" class="flex-1 space-y-1 p-3">
-        <a
-          href="#tenants"
-          class="flex min-h-touch-min items-center gap-3 rounded-control bg-brand-deep-pine px-3 text-sm font-semibold text-ink-inverse"
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'tenants'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'tenants'"
         >
           <Building2 :size="16" :stroke-width="1.5" />
           Tenants &amp; Outlet
-        </a>
+        </button>
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'onboarding'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'onboarding'"
+        >
+          <ClipboardCheck :size="16" :stroke-width="1.5" />
+          Audit &amp; Onboarding
+        </button>
       </nav>
     </aside>
 
@@ -28,7 +51,8 @@ import TenantsPage from "./features/tenants/TenantsPage.vue";
         <NrStatusPill tone="safe" label="RLS Active" />
       </header>
       <main class="mx-auto w-full max-w-[1440px] flex-1 p-6">
-        <TenantsPage />
+        <TenantsPage v-if="activeModule === 'tenants'" />
+        <OnboardingPage v-else />
       </main>
     </div>
   </div>

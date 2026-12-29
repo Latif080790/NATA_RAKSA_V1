@@ -136,6 +136,25 @@ export class TenantsService {
     );
   }
 
+  getOutlet(tenantId: string, outletId: string): OutletRecord {
+    const outlet = this.outlets.get(outletId);
+    if (!outlet || outlet.tenantId !== tenantId) {
+      throw new NotFoundException("Outlet tidak ditemukan untuk tenant ini");
+    }
+    return outlet;
+  }
+
+  updateOutletState(
+    tenantId: string,
+    outletId: string,
+    patch: Partial<Pick<OutletRecord, "status" | "activatedAt" | "bastDocumentKey">>
+  ): OutletRecord {
+    const current = this.getOutlet(tenantId, outletId);
+    const updated: OutletRecord = { ...current, ...patch };
+    this.outlets.set(outletId, updated);
+    return updated;
+  }
+
   createOutlet(tenantId: string, input: CreateOutletInput): OutletRecord {
     this.getTenant(tenantId);
     const outlet: OutletRecord = {

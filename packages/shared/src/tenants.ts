@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BaliZoneSchema, OutletStatusSchema } from "./index.js";
+import { BaliZoneSchema, OutletStatusSchema } from "./enums.js";
 
 export const ContractConfigSchema = z.object({
   version: z.number().int().min(1),
