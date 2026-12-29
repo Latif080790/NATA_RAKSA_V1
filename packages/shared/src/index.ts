@@ -58,4 +58,5 @@ export function canViewFinancials(role: UserRole): boolean {
 
 export * from "./tenants.js";
 export * from "./onboarding.js";
+export * from "./preventive.js";
 

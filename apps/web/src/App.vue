@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Building2, ClipboardCheck, ShieldCheck } from "lucide-vue-next";
+import { Building2, CalendarDays, ClipboardCheck, ShieldCheck } from "lucide-vue-next";
 import { NrStatusPill } from "@nata-raksa/ui";
 import TenantsPage from "./features/tenants/TenantsPage.vue";
 import OnboardingPage from "./features/onboarding/OnboardingPage.vue";
+import PreventivePage from "./features/preventive/PreventivePage.vue";
 
-const activeModule = ref<"tenants" | "onboarding">("tenants");
+const activeModule = ref<"tenants" | "onboarding" | "preventive">("tenants");
 </script>
 
 <template>
@@ -42,6 +43,19 @@ const activeModule = ref<"tenants" | "onboarding">("tenants");
           <ClipboardCheck :size="16" :stroke-width="1.5" />
           Audit &amp; Onboarding
         </button>
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'preventive'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'preventive'"
+        >
+          <CalendarDays :size="16" :stroke-width="1.5" />
+          Kalender PM Zona
+        </button>
       </nav>
     </aside>
 
@@ -52,7 +66,8 @@ const activeModule = ref<"tenants" | "onboarding">("tenants");
       </header>
       <main class="mx-auto w-full max-w-[1440px] flex-1 p-6">
         <TenantsPage v-if="activeModule === 'tenants'" />
-        <OnboardingPage v-else />
+        <OnboardingPage v-else-if="activeModule === 'onboarding'" />
+        <PreventivePage v-else />
       </main>
     </div>
   </div>

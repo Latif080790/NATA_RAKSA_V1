@@ -6,17 +6,26 @@ import { RbacGuard } from "./auth/rbac.guard.js";
 import { HealthController } from "./health/health.controller.js";
 import { OnboardingController } from "./onboarding/onboarding.controller.js";
 import { OnboardingService } from "./onboarding/onboarding.service.js";
+import { PreventiveController } from "./preventive/preventive.controller.js";
+import { PreventiveService } from "./preventive/preventive.service.js";
 import { StorageService } from "./storage/storage.service.js";
 import { TenantsController } from "./tenants/tenants.controller.js";
 import { TenantsService } from "./tenants/tenants.service.js";
 
 @Module({
-  controllers: [HealthController, AuthController, TenantsController, OnboardingController],
+  controllers: [
+    HealthController,
+    AuthController,
+    TenantsController,
+    OnboardingController,
+    PreventiveController,
+  ],
   providers: [
     AuthService,
     StorageService,
     TenantsService,
     OnboardingService,
+    PreventiveService,
     {
       provide: APP_GUARD,
       useClass: RbacGuard,
