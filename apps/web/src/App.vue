@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Headset,
   ShieldCheck,
+  Smartphone,
   Wallet,
 } from "lucide-vue-next";
 import { canViewFinancials, type UserRole } from "@nata-raksa/shared";
@@ -15,9 +16,12 @@ import OnboardingPage from "./features/onboarding/OnboardingPage.vue";
 import PreventivePage from "./features/preventive/PreventivePage.vue";
 import HelpdeskPage from "./features/helpdesk/HelpdeskPage.vue";
 import FinancePage from "./features/finance/FinancePage.vue";
+import FieldPwaPage from "./features/field/FieldPwaPage.vue";
 
 const activeRole = ref<UserRole>("OWNER_ADMIN");
-const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk" | "finance">("tenants");
+const activeModule = ref<
+  "tenants" | "onboarding" | "preventive" | "helpdesk" | "finance" | "field"
+>("tenants");
 const showFinance = computed(() => canViewFinancials(activeRole.value));
 </script>
 
@@ -95,6 +99,19 @@ const showFinance = computed(() => canViewFinancials(activeRole.value));
           <Wallet :size="16" :stroke-width="1.5" />
           Finance &amp; Deposit
         </button>
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'field'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'field'"
+        >
+          <Smartphone :size="16" :stroke-width="1.5" />
+          Field PWA Teknisi
+        </button>
       </nav>
     </aside>
 
@@ -108,7 +125,8 @@ const showFinance = computed(() => canViewFinancials(activeRole.value));
         <OnboardingPage v-else-if="activeModule === 'onboarding'" />
         <PreventivePage v-else-if="activeModule === 'preventive'" />
         <HelpdeskPage v-else-if="activeModule === 'helpdesk'" />
-        <FinancePage v-else-if="showFinance" />
+        <FinancePage v-else-if="activeModule === 'finance' && showFinance" />
+        <FieldPwaPage v-else />
       </main>
     </div>
   </div>

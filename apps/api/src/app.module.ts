@@ -3,6 +3,8 @@ import { APP_GUARD } from "@nestjs/core";
 import { AuthController } from "./auth/auth.controller.js";
 import { AuthService } from "./auth/auth.service.js";
 import { RbacGuard } from "./auth/rbac.guard.js";
+import { FieldController } from "./field/field.controller.js";
+import { FieldService } from "./field/field.service.js";
 import { FinanceController } from "./finance/finance.controller.js";
 import { FinanceService } from "./finance/finance.service.js";
 import { HealthController } from "./health/health.controller.js";
@@ -25,6 +27,7 @@ import { TenantsService } from "./tenants/tenants.service.js";
     PreventiveController,
     HelpdeskController,
     FinanceController,
+    FieldController,
   ],
   providers: [
     AuthService,
@@ -34,6 +37,7 @@ import { TenantsService } from "./tenants/tenants.service.js";
     PreventiveService,
     HelpdeskService,
     FinanceService,
+    FieldService,
     {
       provide: APP_GUARD,
       useClass: RbacGuard,
