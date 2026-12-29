@@ -14,6 +14,9 @@ import { OnboardingController } from "./onboarding/onboarding.controller.js";
 import { OnboardingService } from "./onboarding/onboarding.service.js";
 import { PreventiveController } from "./preventive/preventive.controller.js";
 import { PreventiveService } from "./preventive/preventive.service.js";
+import { OutboxWorkerService } from "./reporting/outbox-worker.service.js";
+import { ReportingController } from "./reporting/reporting.controller.js";
+import { ReportingService } from "./reporting/reporting.service.js";
 import { StorageService } from "./storage/storage.service.js";
 import { TenantsController } from "./tenants/tenants.controller.js";
 import { TenantsService } from "./tenants/tenants.service.js";
@@ -28,6 +31,7 @@ import { TenantsService } from "./tenants/tenants.service.js";
     HelpdeskController,
     FinanceController,
     FieldController,
+    ReportingController,
   ],
   providers: [
     AuthService,
@@ -38,6 +42,8 @@ import { TenantsService } from "./tenants/tenants.service.js";
     HelpdeskService,
     FinanceService,
     FieldService,
+    OutboxWorkerService,
+    ReportingService,
     {
       provide: APP_GUARD,
       useClass: RbacGuard,

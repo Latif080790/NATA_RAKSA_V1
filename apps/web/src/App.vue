@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import {
+  BarChart3,
   Building2,
   CalendarDays,
   ClipboardCheck,
@@ -17,11 +18,12 @@ import PreventivePage from "./features/preventive/PreventivePage.vue";
 import HelpdeskPage from "./features/helpdesk/HelpdeskPage.vue";
 import FinancePage from "./features/finance/FinancePage.vue";
 import FieldPwaPage from "./features/field/FieldPwaPage.vue";
+import ReportingPage from "./features/reporting/ReportingPage.vue";
 
 const activeRole = ref<UserRole>("OWNER_ADMIN");
 const activeModule = ref<
-  "tenants" | "onboarding" | "preventive" | "helpdesk" | "finance" | "field"
->("tenants");
+  "reporting" | "tenants" | "onboarding" | "preventive" | "helpdesk" | "finance" | "field"
+>("reporting");
 const showFinance = computed(() => canViewFinancials(activeRole.value));
 </script>
 
@@ -33,6 +35,19 @@ const showFinance = computed(() => canViewFinancials(activeRole.value));
         <span class="text-[15px] font-semibold text-ink-inverse">Nata Raksa v2.1</span>
       </div>
       <nav aria-label="Navigasi utama" class="flex-1 space-y-1 p-3">
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'reporting'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'reporting'"
+        >
+          <BarChart3 :size="16" :stroke-width="1.5" />
+          Dashboard &amp; Laporan
+        </button>
         <button
           type="button"
           class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
@@ -121,7 +136,8 @@ const showFinance = computed(() => canViewFinancials(activeRole.value));
         <NrStatusPill tone="safe" label="RLS Active" />
       </header>
       <main class="mx-auto w-full max-w-[1440px] flex-1 p-6">
-        <TenantsPage v-if="activeModule === 'tenants'" />
+        <ReportingPage v-if="activeModule === 'reporting'" />
+        <TenantsPage v-else-if="activeModule === 'tenants'" />
         <OnboardingPage v-else-if="activeModule === 'onboarding'" />
         <PreventivePage v-else-if="activeModule === 'preventive'" />
         <HelpdeskPage v-else-if="activeModule === 'helpdesk'" />

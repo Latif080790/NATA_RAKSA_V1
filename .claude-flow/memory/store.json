@@ -260,6 +260,24 @@
       "lastAccessed": "2026-12-29T15:12:47.473Z",
       "accessCount": 0,
       "expiresAt": "2027-01-28T15:12:47.473Z"
+    },
+    "cmd-1798557244136": {
+      "key": "cmd-1798557244136",
+      "value": "{\"command\":\"git add -A && git commit -m \\\"feat(phase-6): implement Field Mobile PWA offline queue, Split Completion, camera fallback, and PIC QC review\\\" && git push origin main 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:14:04.136Z",
+      "lastAccessed": "2026-12-29T15:14:04.136Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:14:04.136Z"
+    },
+    "cmd-1798557335026": {
+      "key": "cmd-1798557335026",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:15:35.026Z",
+      "lastAccessed": "2026-12-29T15:15:35.026Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:15:35.026Z"
     }
   },
   "version": "3.0.0"
