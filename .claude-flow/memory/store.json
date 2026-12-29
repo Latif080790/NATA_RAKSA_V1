@@ -206,6 +206,24 @@
       "lastAccessed": "2026-12-29T15:01:10.185Z",
       "accessCount": 0,
       "expiresAt": "2027-01-28T15:01:10.185Z"
+    },
+    "cmd-1798556651251": {
+      "key": "cmd-1798556651251",
+      "value": "{\"command\":\"git add -A && git commit -m \\\"feat(phase-3): implement idempotent zone PM scheduler, retainer vs corrective split, and PM calendar UI\\\" && git push origin main 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:04:11.251Z",
+      "lastAccessed": "2026-12-29T15:04:11.251Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:04:11.251Z"
+    },
+    "cmd-1798556773643": {
+      "key": "cmd-1798556773643",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T15:06:13.643Z",
+      "lastAccessed": "2026-12-29T15:06:13.643Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T15:06:13.643Z"
     }
   },
   "version": "3.0.0"

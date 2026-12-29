@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Building2, CalendarDays, ClipboardCheck, ShieldCheck } from "lucide-vue-next";
+import { Building2, CalendarDays, ClipboardCheck, Headset, ShieldCheck } from "lucide-vue-next";
 import { NrStatusPill } from "@nata-raksa/ui";
 import TenantsPage from "./features/tenants/TenantsPage.vue";
 import OnboardingPage from "./features/onboarding/OnboardingPage.vue";
 import PreventivePage from "./features/preventive/PreventivePage.vue";
+import HelpdeskPage from "./features/helpdesk/HelpdeskPage.vue";
 
-const activeModule = ref<"tenants" | "onboarding" | "preventive">("tenants");
+const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk">("tenants");
 </script>
 
 <template>
@@ -56,6 +57,19 @@ const activeModule = ref<"tenants" | "onboarding" | "preventive">("tenants");
           <CalendarDays :size="16" :stroke-width="1.5" />
           Kalender PM Zona
         </button>
+        <button
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'helpdesk'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'helpdesk'"
+        >
+          <Headset :size="16" :stroke-width="1.5" />
+          Helpdesk &amp; SLA
+        </button>
       </nav>
     </aside>
 
@@ -67,7 +81,8 @@ const activeModule = ref<"tenants" | "onboarding" | "preventive">("tenants");
       <main class="mx-auto w-full max-w-[1440px] flex-1 p-6">
         <TenantsPage v-if="activeModule === 'tenants'" />
         <OnboardingPage v-else-if="activeModule === 'onboarding'" />
-        <PreventivePage v-else />
+        <PreventivePage v-else-if="activeModule === 'preventive'" />
+        <HelpdeskPage v-else />
       </main>
     </div>
   </div>

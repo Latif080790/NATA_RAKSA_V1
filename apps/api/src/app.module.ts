@@ -4,6 +4,8 @@ import { AuthController } from "./auth/auth.controller.js";
 import { AuthService } from "./auth/auth.service.js";
 import { RbacGuard } from "./auth/rbac.guard.js";
 import { HealthController } from "./health/health.controller.js";
+import { HelpdeskController } from "./helpdesk/helpdesk.controller.js";
+import { HelpdeskService } from "./helpdesk/helpdesk.service.js";
 import { OnboardingController } from "./onboarding/onboarding.controller.js";
 import { OnboardingService } from "./onboarding/onboarding.service.js";
 import { PreventiveController } from "./preventive/preventive.controller.js";
@@ -19,6 +21,7 @@ import { TenantsService } from "./tenants/tenants.service.js";
     TenantsController,
     OnboardingController,
     PreventiveController,
+    HelpdeskController,
   ],
   providers: [
     AuthService,
@@ -26,6 +29,7 @@ import { TenantsService } from "./tenants/tenants.service.js";
     TenantsService,
     OnboardingService,
     PreventiveService,
+    HelpdeskService,
     {
       provide: APP_GUARD,
       useClass: RbacGuard,
