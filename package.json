@@ -1,0 +1,25 @@
+{
+  "name": "nata-raksa-v2",
+  "private": true,
+  "version": "2.1.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "pnpm run lint:uiux && turbo run lint",
+    "lint:uiux": "node scripts/lint-uiux-guardian.mjs",
+    "test": "turbo run test",
+    "test:rls": "pnpm --filter @nata-raksa/api test:rls",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

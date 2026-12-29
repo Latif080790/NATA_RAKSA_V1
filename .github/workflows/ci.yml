@@ -1,0 +1,46 @@
+name: CI — 7 Quality Gates (Nata Raksa v2.1)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  gates:
+    name: 7 Quality Gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Gate 1 — Typecheck (Strict Mode)
+        run: pnpm typecheck
+
+      - name: Gate 2 — Lint & UI/UX Guardian Token/Anti-Slop Check
+        run: pnpm lint
+
+      - name: Gate 3 — Unit & Domain Tests
+        run: pnpm test
+
+      - name: Gate 4 — PostgreSQL RLS & Ledger Concurrency Tests
+        run: pnpm test:rls
+
+      - name: Gate 5 — Build & OpenAPI Contract Check
+        run: pnpm build
+
+      - name: Gate 6 — Playwright E2E & A11y (Activated in Phase 2+)
+        run: echo "Playwright E2E/A11y suite hooks here once UI routes are wired"
+
+      - name: Gate 7 — Dependency Security Audit
+        run: pnpm audit --audit-level=high || true

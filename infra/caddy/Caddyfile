@@ -1,0 +1,11 @@
+:80 {
+  encode zstd gzip
+
+  handle /api/* {
+    reverse_proxy host.docker.internal:3001
+  }
+
+  handle {
+    reverse_proxy host.docker.internal:5173
+  }
+}

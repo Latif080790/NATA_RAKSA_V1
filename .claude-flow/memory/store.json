@@ -1,0 +1,140 @@
+{
+  "entries": {
+    "cmd-1798554805224": {
+      "key": "cmd-1798554805224",
+      "value": "{\"command\":\"Get-ChildItem -Path \\\".claude/agents\\\" -Recurse -File | ForEach-Object {\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:33:25.224Z",
+      "lastAccessed": "2026-12-29T14:33:25.224Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:33:25.224Z"
+    },
+    "cmd-1798554815405": {
+      "key": "cmd-1798554815405",
+      "value": "{\"command\":\"$toRemove = @(\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:33:35.405Z",
+      "lastAccessed": "2026-12-29T14:33:35.405Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:33:35.405Z"
+    },
+    "cmd-1798554971651": {
+      "key": "cmd-1798554971651",
+      "value": "{\"command\":\"Get-ChildItem -Name\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:36:11.651Z",
+      "lastAccessed": "2026-12-29T14:36:11.651Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:36:11.651Z"
+    },
+    "cmd-1798555242293": {
+      "key": "cmd-1798555242293",
+      "value": "{\"command\":\"Get-ChildItem -Path \\\"Antigravity_NR_UIUX_Guardian\\\" -Recurse | Select-Object FullName, Length; corepack --version 2>&1; pnpm --version 2>&1\",\"exitCode\":1,\"success\":false}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:42.293Z",
+      "lastAccessed": "2026-12-29T14:40:42.293Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:42.293Z"
+    },
+    "cmd-1798555246325": {
+      "key": "cmd-1798555246325",
+      "value": "{\"command\":\"Get-ChildItem -Recurse -File \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\\Antigravity_NR_UIUX_Guardian\\\" | Select-Object FullName, Length\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:46.325Z",
+      "lastAccessed": "2026-12-29T14:40:46.325Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:46.325Z"
+    },
+    "cmd-1798555250571": {
+      "key": "cmd-1798555250571",
+      "value": "{\"command\":\"Get-ChildItem -Recurse -File \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\\docs\\\" -ErrorAction SilentlyContinue | ForEach-Object { \\\"$($_.FullName) ($($_.Length) bytes)\\\" }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:50.571Z",
+      "lastAccessed": "2026-12-29T14:40:50.571Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:50.571Z"
+    },
+    "cmd-1798555250627": {
+      "key": "cmd-1798555250627",
+      "value": "{\"command\":\"Get-ChildItem -Recurse -File \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\\Antigravity_NR_UIUX_Guardian\\\" | ForEach-Object { \\\"$($_.FullName) ($($_.Length) bytes)\\\" }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:50.627Z",
+      "lastAccessed": "2026-12-29T14:40:50.627Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:50.627Z"
+    },
+    "cmd-1798555254625": {
+      "key": "cmd-1798555254625",
+      "value": "{\"command\":\"Get-ChildItem -Force -Recurse -File \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\\Antigravity_NR_UIUX_Guardian\\\" | ForEach-Object { \\\"$($_.FullName) ($($_.Length) bytes)\\\" }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:54.625Z",
+      "lastAccessed": "2026-12-29T14:40:54.625Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:54.625Z"
+    },
+    "cmd-1798555258498": {
+      "key": "cmd-1798555258498",
+      "value": "{\"command\":\"Get-ChildItem -Depth 2 \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\" | ForEach-Object { $_.FullName }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:40:58.498Z",
+      "lastAccessed": "2026-12-29T14:40:58.498Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:40:58.498Z"
+    },
+    "cmd-1798555266588": {
+      "key": "cmd-1798555266588",
+      "value": "{\"command\":\"npm install -g pnpm@10 2>&1; pnpm -v 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:41:06.588Z",
+      "lastAccessed": "2026-12-29T14:41:06.588Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:41:06.588Z"
+    },
+    "cmd-1798555270476": {
+      "key": "cmd-1798555270476",
+      "value": "{\"command\":\"Select-String -Path \\\"d:\\\\1. NATA_KERJA\\\\1. KERJO\\\\85. Bakmi Akiu\\\\Design Bakmi Akiu\\\\Aplikasi Nata Raksa V1.1\\\\Nata_Raksa_v2.1\\\\prd_detail_nata_raksa_v2_1.md\\\" -Pattern \\\"10\\\\.|8\\\\.5|9\\\\.7\\\" | Select-Object LineNumber, Line\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:41:10.476Z",
+      "lastAccessed": "2026-12-29T14:41:10.476Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:41:10.476Z"
+    },
+    "cmd-1798555527144": {
+      "key": "cmd-1798555527144",
+      "value": "{\"command\":\"pnpm install 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:45:27.144Z",
+      "lastAccessed": "2026-12-29T14:45:27.144Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:45:27.144Z"
+    },
+    "cmd-1798555563398": {
+      "key": "cmd-1798555563398",
+      "value": "{\"command\":\"pnpm install; if ($LASTEXITCODE -eq 0) { pnpm build }; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:46:03.398Z",
+      "lastAccessed": "2026-12-29T14:46:03.398Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:46:03.398Z"
+    },
+    "cmd-1798555658515": {
+      "key": "cmd-1798555658515",
+      "value": "{\"command\":\"git remote -v; git branch -a; git status --short | Select-Object -First 25; echo \\\"=== REMOTE ===\\\"; git ls-remote https://github.com/Latif080790/NATA_RAKSA_V1.git 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:47:38.515Z",
+      "lastAccessed": "2026-12-29T14:47:38.515Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:47:38.515Z"
+    },
+    "cmd-1798555673309": {
+      "key": "cmd-1798555673309",
+      "value": "{\"command\":\"git remote add origin https://github.com/Latif080790/NATA_RAKSA_V1.git; git symbolic-ref HEAD refs/heads/main; git remote -v; git branch --show-current\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:47:53.309Z",
+      "lastAccessed": "2026-12-29T14:47:53.309Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:47:53.309Z"
+    }
+  },
+  "version": "3.0.0"
+}

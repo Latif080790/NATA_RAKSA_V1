@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "windows": [
+    {
+      "usd": 10,
+      "period": "24h"
+    },
+    {
+      "usd": 100,
+      "period": "30d"
+    }
+  ],
+  "hardStop": true,
+  "fallbackModel": "haiku"
+}

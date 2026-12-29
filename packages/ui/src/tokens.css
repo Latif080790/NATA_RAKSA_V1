@@ -1,0 +1,24 @@
+:root {
+  --nr-brand-obsidian-pine: #112221;
+  --nr-brand-deep-pine: #163A37;
+  --nr-brand-terracotta-cta: #B8571C;
+  --nr-brand-terracotta-accent: #D96B27;
+  --nr-surface-alabaster: #F5F6F4;
+  --nr-surface-white: #FFFFFF;
+  --nr-surface-subtle: #EDF0EE;
+  --nr-border-hairline: #E5E7E5;
+  --nr-text-primary: #1C2421;
+  --nr-text-secondary: #52605C;
+  --nr-text-muted: #5C6B66;
+  --nr-status-safe-text: #15803D;
+  --nr-status-safe-bg: #DCFCE7;
+  --nr-status-warn-text: #B45309;
+  --nr-status-warn-bg: #FEF3C7;
+  --nr-status-critical-text: #DC2626;
+  --nr-status-critical-bg: #FEE2E2;
+}
+
+.nr-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
