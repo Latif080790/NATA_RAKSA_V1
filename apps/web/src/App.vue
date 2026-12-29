@@ -1,13 +1,24 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { Building2, CalendarDays, ClipboardCheck, Headset, ShieldCheck } from "lucide-vue-next";
+import { computed, ref } from "vue";
+import {
+  Building2,
+  CalendarDays,
+  ClipboardCheck,
+  Headset,
+  ShieldCheck,
+  Wallet,
+} from "lucide-vue-next";
+import { canViewFinancials, type UserRole } from "@nata-raksa/shared";
 import { NrStatusPill } from "@nata-raksa/ui";
 import TenantsPage from "./features/tenants/TenantsPage.vue";
 import OnboardingPage from "./features/onboarding/OnboardingPage.vue";
 import PreventivePage from "./features/preventive/PreventivePage.vue";
 import HelpdeskPage from "./features/helpdesk/HelpdeskPage.vue";
+import FinancePage from "./features/finance/FinancePage.vue";
 
-const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk">("tenants");
+const activeRole = ref<UserRole>("OWNER_ADMIN");
+const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk" | "finance">("tenants");
+const showFinance = computed(() => canViewFinancials(activeRole.value));
 </script>
 
 <template>
@@ -70,6 +81,20 @@ const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk">("
           <Headset :size="16" :stroke-width="1.5" />
           Helpdesk &amp; SLA
         </button>
+        <button
+          v-if="showFinance"
+          type="button"
+          class="flex min-h-touch-min w-full items-center gap-3 rounded-control px-3 text-left text-sm font-semibold transition-colors"
+          :class="
+            activeModule === 'finance'
+              ? 'bg-brand-deep-pine text-ink-inverse'
+              : 'text-ink-inverse-muted hover:bg-brand-deep-pine/60'
+          "
+          @click="activeModule = 'finance'"
+        >
+          <Wallet :size="16" :stroke-width="1.5" />
+          Finance &amp; Deposit
+        </button>
       </nav>
     </aside>
 
@@ -82,7 +107,8 @@ const activeModule = ref<"tenants" | "onboarding" | "preventive" | "helpdesk">("
         <TenantsPage v-if="activeModule === 'tenants'" />
         <OnboardingPage v-else-if="activeModule === 'onboarding'" />
         <PreventivePage v-else-if="activeModule === 'preventive'" />
-        <HelpdeskPage v-else />
+        <HelpdeskPage v-else-if="activeModule === 'helpdesk'" />
+        <FinancePage v-else-if="showFinance" />
       </main>
     </div>
   </div>
