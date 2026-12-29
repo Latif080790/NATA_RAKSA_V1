@@ -134,6 +134,33 @@
       "lastAccessed": "2026-12-29T14:47:53.309Z",
       "accessCount": 0,
       "expiresAt": "2027-01-28T14:47:53.309Z"
+    },
+    "cmd-1798555848130": {
+      "key": "cmd-1798555848130",
+      "value": "{\"command\":\"git add -A && git commit -m \\\"feat(phase-0): initialize monorepo, design tokens, base auth, RLS wrapper, and CI gates\\\" && git push -u origin main 2>&1\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:50:48.130Z",
+      "lastAccessed": "2026-12-29T14:50:48.130Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:50:48.130Z"
+    },
+    "cmd-1798556004068": {
+      "key": "cmd-1798556004068",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":1,\"success\":false}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:53:24.068Z",
+      "lastAccessed": "2026-12-29T14:53:24.068Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:53:24.068Z"
+    },
+    "cmd-1798556046416": {
+      "key": "cmd-1798556046416",
+      "value": "{\"command\":\"pnpm build; if ($LASTEXITCODE -eq 0) { pnpm typecheck }; if ($LASTEXITCODE -eq 0) { pnpm lint }; if ($LASTEXITCODE -eq 0) { pnpm test }\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-29T14:54:06.416Z",
+      "lastAccessed": "2026-12-29T14:54:06.416Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-28T14:54:06.416Z"
     }
   },
   "version": "3.0.0"

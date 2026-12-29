@@ -6,3 +6,4 @@ export { default as NrEmptyState } from "./components/NrEmptyState.vue";
 export { default as NrSkeleton } from "./components/NrSkeleton.vue";
 export { default as NrConfirmModal } from "./components/NrConfirmModal.vue";
 export { nataRaksaTailwindPreset } from "./tailwind-preset.js";
+export type { ColumnDef } from "@tanstack/vue-table";

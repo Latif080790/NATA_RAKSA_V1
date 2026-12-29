@@ -92,3 +92,6 @@ export function formatIdr(amountIdr: bigint | number): string {
 export function canViewFinancials(role: UserRole): boolean {
   return (FINANCIAL_VISIBLE_ROLES as readonly string[]).includes(role);
 }
+
+export * from "./tenants.js";
+
